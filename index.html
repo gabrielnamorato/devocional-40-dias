@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#121212">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Devocional 40 Dias</title>
+<style>
+:root{
+  --bg:#121212; --card:#181818; --card2:#222; --text:#ffffff; --muted:#b3b3b3;
+  --green:#1DB954; --green2:#1ed760; --line:#2a2a2a; --shadow:0 10px 24px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:linear-gradient(180deg,#1d1d1d 0%, #121212 220px);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,Arial,sans-serif;padding:18px 16px 100px;}
+.container{max-width:780px;margin:0 auto;}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px;}
+.header-left{display:flex;align-items:center;gap:12px;}
+.logo{width:48px;height:48px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#1ed760,#169c46 60%,#0f6d33 100%);display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow);font-weight:900;color:#08150d;font-size:20px;}
+.app-title small{display:block;color:var(--muted);font-size:12px;letter-spacing:.08em;text-transform:uppercase;}
+.app-title h1{margin:2px 0 0;font-size:24px;line-height:1;}
+.pill{background:#0b0b0b;border:1px solid #2e2e2e;color:var(--muted);padding:10px 12px;border-radius:999px;font-weight:700;font-size:13px;}
+.hero{background:linear-gradient(135deg,#2b2b2b 0%, #181818 45%, #121212 100%);border-radius:26px;padding:20px;border:1px solid #2a2a2a;box-shadow:var(--shadow);position:relative;overflow:hidden;}
+.hero:before{content:"";position:absolute;right:-40px;top:-40px;width:180px;height:180px;background:radial-gradient(circle,#1DB95455 0%, transparent 68%);}
+.hero .eyebrow{color:#1ed760;font-size:12px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;}
+.hero h2{font-size:31px;line-height:1.02;margin:8px 0 10px;max-width:10ch;}
+.hero p{margin:0;color:#d2d2d2;max-width:42ch;line-height:1.45;}
+.progress-wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:12px;margin-top:16px;}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;box-shadow:var(--shadow);}
+.stat-number{font-size:30px;font-weight:900;}
+.stat-label{font-size:13px;color:var(--muted);font-weight:700;}
+.bar{height:10px;background:#2b2b2b;border-radius:999px;overflow:hidden;margin-top:14px;}
+.bar > div{height:100%;background:linear-gradient(90deg,var(--green),var(--green2));width:0%;}
+.today-card{margin-top:14px;padding:0;overflow:hidden;}
+.cover{padding:18px;background:linear-gradient(135deg,#1DB954 0%, #14833d 40%, #0c4d24 100%);position:relative;}
+.cover:after{content:"";position:absolute;right:18px;top:18px;width:74px;height:74px;border-radius:18px;background:rgba(255,255,255,.14);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);}
+.cover small{display:block;color:#dff8e8;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;}
+.cover h3{margin:6px 0 2px;font-size:28px;line-height:1.05;color:#08150d;max-width:10ch;}
+.cover .subtitle{color:#10331e;font-weight:800;max-width:34ch;line-height:1.35;}
+.content{padding:18px;}
+.meta{display:grid;gap:12px;margin-bottom:12px;}
+.meta-row{display:grid;grid-template-columns:106px 1fr;gap:10px;align-items:start;}
+.meta-row .label{font-size:12px;color:var(--muted);text-transform:uppercase;font-weight:900;letter-spacing:.08em;}
+.meta-row .value{font-size:18px;font-weight:800;line-height:1.35;}
+.focus{background:#101010;border:1px solid #2f2f2f;border-radius:18px;padding:14px;line-height:1.45;color:#f3f3f3;}
+.actions{display:grid;grid-template-columns:1fr 48px 48px;gap:10px;margin-top:14px;}
+button{border:0;border-radius:999px;padding:15px 16px;background:#2a2a2a;color:#fff;font:inherit;font-weight:900;}
+button.primary{background:var(--green);color:#08150d;}
+button.done{background:#0f6d33;color:#d9ffe8;}
+button.icon{padding:0;font-size:22px;}
+.section-title{display:flex;justify-content:space-between;align-items:center;margin:18px 4px 10px;}
+.section-title h4{margin:0;font-size:19px;}
+.section-title span{color:var(--muted);font-size:13px;font-weight:700;}
+.grid-days{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;}
+.day-chip{background:var(--card);border:1px solid var(--line);border-radius:16px;aspect-ratio:1/1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-weight:900;}
+.day-chip small{color:var(--muted);font-size:11px;font-weight:800;}
+.day-chip.checked{background:#13301e;border-color:#215d38;color:#d7ffe5;}
+.day-chip.active{outline:2px solid var(--green);}
+.playlist{display:grid;gap:10px;}
+.track{display:grid;grid-template-columns:42px 1fr auto;gap:12px;align-items:center;padding:10px 4px;border-bottom:1px solid #222;}
+.track:last-child{border-bottom:0;}
+.track .num{width:42px;height:42px;border-radius:12px;background:#0d0d0d;border:1px solid #2a2a2a;display:flex;align-items:center;justify-content:center;font-weight:900;color:var(--muted);}
+.track .name{font-weight:800;line-height:1.25;}
+.track .desc{font-size:13px;color:var(--muted);margin-top:3px;}
+.track .ok{font-size:20px;color:var(--green);font-weight:900;}
+.input-group{display:grid;gap:8px;margin-top:12px;}
+label{font-size:13px;color:var(--muted);font-weight:800;}
+input{width:100%;padding:14px 16px;border-radius:14px;border:1px solid #313131;background:#0d0d0d;color:#fff;font:inherit;}
+.small{color:var(--muted);font-size:13px;line-height:1.45;}
+.quote{text-align:center;color:#1ed760;font-weight:900;font-size:16px;padding:4px 16px 10px;}
+.nav{position:fixed;left:12px;right:12px;bottom:12px;padding:8px;background:rgba(24,24,24,.94);border:1px solid #2b2b2b;border-radius:22px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;backdrop-filter:blur(14px);box-shadow:var(--shadow);}
+.nav button{margin:0;padding:12px 8px;border-radius:14px;background:transparent;color:var(--muted);font-size:13px;}
+.nav button.active{background:#2a2a2a;color:#fff;}
+.hidden{display:none;}
+@media (min-width:720px){.grid-days{grid-template-columns:repeat(10,1fr)} .progress-wrap{grid-template-columns:1fr 1fr;}}
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="header-left">
+      <div class="logo">40</div>
+      <div class="app-title">
+        <small>Devocional Daily</small>
+        <h1>40 Dias de Jejum</h1>
+      </div>
+    </div>
+    <div class="pill">Spotify vibe</div>
+  </header>
+
+  <section id="home">
+    <div class="hero">
+      <div class="eyebrow">Seu plano</div>
+      <h2>Waiting time is not wasting time</h2>
+      <p>Seu devocional diário com lembrete, progresso e check de leitura.</p>
+    </div>
+
+    <div class="progress-wrap">
+      <div class="card">
+        <div class="stat-number" id="progressNum">0/40</div>
+        <div class="stat-label">leituras concluídas</div>
+        <div class="bar"><div id="progressBar"></div></div>
+      </div>
+      <div class="card">
+        <div class="stat-number" id="todayNum">Dia 1</div>
+        <div class="stat-label">leitura sugerida de hoje</div>
+      </div>
+    </div>
+
+    <div class="card today-card">
+      <div class="cover">
+        <small id="todayKicker">Dia 1</small>
+        <h3 id="todayTheme">Tema</h3>
+        <div class="subtitle">Devocional do dia para fortalecer sua fé no processo.</div>
+      </div>
+      <div class="content">
+        <div class="meta">
+          <div class="meta-row"><div class="label">Leitura principal</div><div class="value" id="todayMain"></div></div>
+          <div class="meta-row"><div class="label">Complementar</div><div class="value" id="todayExtra"></div></div>
+        </div>
+        <div class="focus"><strong>Foco do dia:</strong> <span id="todayFocus"></span></div>
+        <div class="actions">
+          <button id="checkBtn" class="primary">Marcar como lido</button>
+          <button id="prevBtn" class="icon">‹</button>
+          <button id="nextBtn" class="icon">›</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-title"><h4>Escolha rápida</h4><span>40 dias</span></div>
+    <div class="grid-days" id="quickDays"></div>
+    <div class="quote">O que parece silêncio, Deus está trabalhando.</div>
+  </section>
+
+  <section id="plan" class="hidden">
+    <div class="card">
+      <div class="section-title" style="margin:0 0 6px"><h4>Playlist do devocional</h4><span>todos os dias</span></div>
+      <div class="playlist" id="playlist"></div>
+    </div>
+  </section>
+
+  <section id="settings" class="hidden">
+    <div class="card">
+      <div class="section-title" style="margin:0 0 8px"><h4>Ajustes</h4><span>lembretes</span></div>
+      <div class="input-group">
+        <label>Data de início do jejum</label>
+        <input type="date" id="startDate">
+      </div>
+      <div class="input-group">
+        <label>Horário do devocional</label>
+        <input type="time" id="reminderTime">
+      </div>
+      <div class="actions" style="grid-template-columns:1fr; margin-top:14px;">
+        <button class="primary" id="saveSettings">Salvar</button>
+      </div>
+      <div class="actions" style="grid-template-columns:1fr; margin-top:10px;">
+        <button id="notifyBtn">Ativar notificação neste iPhone</button>
+      </div>
+      <p class="small">Dica: instale pela Tela de Início do Safari e importe o arquivo .ics no Calendário para lembretes diários confiáveis.</p>
+    </div>
+  </section>
+</div>
+
+<div class="nav">
+  <button id="tabHome" class="active">Início</button>
+  <button id="tabPlan">Plano</button>
+  <button id="tabSettings">Ajustes</button>
+</div>
+
+<script>
+const readings = [{"day": 1, "theme": "Deus tem o melhor tempo", "main": "Eclesiastes 3:1–15", "extra": "Isaías 55:8–9", "focus": "Descansar no tempo perfeito de Deus."}, {"day": 2, "theme": "Esperar com esperança", "main": "Salmo 27", "extra": "Lamentações 3:22–26", "focus": "Confiar enquanto espero."}, {"day": 3, "theme": "A promessa está de pé", "main": "Números 23:19", "extra": "Hebreus 6:13–20", "focus": "Deus cumpre o que promete."}, {"day": 4, "theme": "A espera de Abraão", "main": "Gênesis 12:1–9", "extra": "Romanos 4:18–25", "focus": "Crer mesmo sem ver."}, {"day": 5, "theme": "Deus vê o que você não vê", "main": "1 Samuel 16", "extra": "Salmo 139:1–6", "focus": "Deus enxerga o coração."}, {"day": 6, "theme": "A fidelidade de Deus", "main": "Deuteronômio 7:7–9", "extra": "Salmo 100", "focus": "Lembrar do que Ele já fez."}, {"day": 7, "theme": "Não apresse o processo", "main": "Eclesiastes 8:6", "extra": "Provérbios 19:2", "focus": "Tudo tem o seu tempo."}, {"day": 8, "theme": "Descanso na presença", "main": "Salmo 46", "extra": "Mateus 11:28–30", "focus": "Deus é o meu refúgio."}, {"day": 9, "theme": "Deus me sustenta", "main": "Deuteronômio 8:2–5", "extra": "Mateus 4:1–4", "focus": "Ele supre no lugar secreto."}, {"day": 10, "theme": "Quando falta, Ele prova", "main": "1 Reis 17:1–16", "extra": "Filipenses 4:19", "focus": "Deus é meu provedor."}, {"day": 11, "theme": "Força para continuar", "main": "Isaías 40:28–31", "extra": "Salmo 73:25–28", "focus": "Deus renova minhas forças."}, {"day": 12, "theme": "Aprendendo a depender", "main": "2 Coríntios 12:7–10", "extra": "Provérbios 3:5–6", "focus": "Dependência gera graça."}, {"day": 13, "theme": "Deus é suficiente", "main": "Salmo 23", "extra": "2 Coríntios 9:8", "focus": "Ele supre todas as minhas necessidades."}, {"day": 14, "theme": "Lições do deserto", "main": "Números 14:1–9", "extra": "1 Coríntios 10:1–5", "focus": "Não murmure, confie."}, {"day": 15, "theme": "Pão diário", "main": "Mateus 6:25–34", "extra": "Lamentações 3:25", "focus": "Viver um dia de cada vez."}, {"day": 16, "theme": "Não sozinho", "main": "Deuteronômio 31:6", "extra": "Hebreus 13:5–6", "focus": "Deus caminha comigo."}, {"day": 17, "theme": "Deus me molda", "main": "Romanos 5:3–5", "extra": "Tiago 1:2–4", "focus": "A espera desenvolve firmeza."}, {"day": 18, "theme": "Lapidado por dentro", "main": "Provérbios 17:3", "extra": "Salmo 139:23–24", "focus": "Deus trabalha no meu interior."}, {"day": 19, "theme": "Disciplina que gera fruto", "main": "Hebreus 12:5–11", "extra": "Provérbios 3:11–12", "focus": "Disciplina hoje, fruto amanhã."}, {"day": 20, "theme": "Integridade no secreto", "main": "Lucas 16:10", "extra": "Provérbios 29:25", "focus": "Fiel no pouco, sobre o muito."}, {"day": 21, "theme": "Escolhas que constroem", "main": "Provérbios 4:23–27", "extra": "Romanos 12:1–2", "focus": "Cuidar do que está em minhas mãos."}, {"day": 22, "theme": "Transformação diária", "main": "2 Coríntios 3:17–18", "extra": "Filipenses 1:6", "focus": "De glória em glória."}, {"day": 23, "theme": "Paciência que agrada", "main": "Provérbios 14:29", "extra": "Tiago 5:7–11", "focus": "Paciência completa o processo."}, {"day": 24, "theme": "Propósito em formação", "main": "Jeremias 29:11", "extra": "Efésios 2:10", "focus": "Deus tem planos pra mim."}, {"day": 25, "theme": "Ouvir para obedecer", "main": "João 10:27", "extra": "1 Samuel 3:9–10", "focus": "Ouve, Senhor, a Tua voz."}, {"day": 26, "theme": "Silêncio que fala", "main": "1 Reis 19:11–13", "extra": "Salmo 62:1–2", "focus": "Deus fala no silêncio."}, {"day": 27, "theme": "Oração que permanece", "main": "Lucas 18:1–8", "extra": "Colossenses 4:2", "focus": "Persistir em oração."}, {"day": 28, "theme": "Mais de Ti", "main": "Salmo 42", "extra": "Salmo 63:1–4", "focus": "Minha alma tem sede de Ti."}, {"day": 29, "theme": "Lugar secreto", "main": "Mateus 6:6", "extra": "Salmo 91:1", "focus": "Intimidade gera direção."}, {"day": 30, "theme": "Entrega que descansa", "main": "Salmo 37", "extra": "1 Pedro 5:6–7", "focus": "Entrego e descanso."}, {"day": 31, "theme": "Alinhar o coração", "main": "Salmo 51", "extra": "Provérbios 4:26", "focus": "Coração alinhado com Deus."}, {"day": 32, "theme": "Deus é minha fortaleza", "main": "Salmo 18", "extra": "Salmo 28:7", "focus": "Ele é minha rocha."}, {"day": 33, "theme": "Deus cumpre", "main": "Josué 21:43–45", "extra": "1 Reis 8:56", "focus": "Ele completa o que começa."}, {"day": 34, "theme": "Tempo da colheita", "main": "Gálatas 6:9", "extra": "Salmo 126", "focus": "Não desista, a colheita vem."}, {"day": 35, "theme": "Propósito que permanece", "main": "Mateus 28:18–20", "extra": "Efésios 2:10", "focus": "Fui chamado para frutificar."}, {"day": 36, "theme": "Servir com alegria", "main": "1 Pedro 4:10–11", "extra": "Colossenses 3:23–24", "focus": "Servir é um privilégio."}, {"day": 37, "theme": "Testemunho da espera", "main": "Salmo 66:16–20", "extra": "Apocalipse 12:11", "focus": "Contar o que Deus fez."}, {"day": 38, "theme": "Visão que edifica", "main": "Provérbios 29:18", "extra": "Habacuque 2:2–3", "focus": "Manter a visão viva."}, {"day": 39, "theme": "Frutos de maturidade", "main": "Gálatas 5:22–23", "extra": "Romanos 8:28–29", "focus": "Deus forma o caráter de Cristo em mim."}, {"day": 40, "theme": "Celebração e entrega", "main": "Salmo 103", "extra": "Salmo 107:1–3", "focus": "Tudo para a glória de Deus!"}];
+const defaultStart = "2026-05-11";
+let state = JSON.parse(localStorage.getItem("devocional40spotify") || "{}")
+if(!state.startDate) state.startDate = defaultStart;
+if(!state.reminderTime) state.reminderTime = "07:30";
+if(!state.checked) state.checked = [];
+let selectedDay = getTodayDay();
+
+function save(){localStorage.setItem("devocional40spotify", JSON.stringify(state));}
+function getTodayDay(){
+ const start = new Date((state.startDate || defaultStart) + "T00:00:00");
+ const now = new Date();
+ const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+ const diff = Math.floor((today - start)/86400000) + 1;
+ return Math.max(1, Math.min(40, diff));
+}
+function renderDay(day){
+  selectedDay = Math.max(1, Math.min(40, day));
+  const r = readings[selectedDay-1];
+  document.getElementById('todayKicker').textContent = 'Dia ' + r.day;
+  document.getElementById('todayNum').textContent = 'Dia ' + r.day;
+  document.getElementById('todayTheme').textContent = r.theme;
+  document.getElementById('todayMain').textContent = r.main;
+  document.getElementById('todayExtra').textContent = r.extra;
+  document.getElementById('todayFocus').textContent = r.focus;
+  const checked = state.checked.includes(selectedDay);
+  const btn = document.getElementById('checkBtn');
+  btn.textContent = checked ? 'Lido ✓' : 'Marcar como lido';
+  btn.className = checked ? 'done' : 'primary';
+  renderProgress();
+  renderQuickDays();
+  renderPlaylist();
+}
+function renderProgress(){
+  const done = state.checked.length;
+  const pct = Math.round(done/40*100);
+  document.getElementById('progressNum').textContent = done + '/40';
+  document.getElementById('progressBar').style.width = pct + '%';
+}
+function renderQuickDays(){
+  const el = document.getElementById('quickDays');
+  if(!el.dataset.ready){
+    el.innerHTML = readings.map(r => `<button class="day-chip" data-day="${r.day}"><small>DIA</small><div>${r.day}</div></button>`).join('');
+    el.dataset.ready = '1';
+    el.querySelectorAll('.day-chip').forEach(btn => btn.onclick = () => { show('home'); renderDay(Number(btn.dataset.day)); });
+  }
+  el.querySelectorAll('.day-chip').forEach(btn => {
+    const d = Number(btn.dataset.day);
+    btn.classList.toggle('checked', state.checked.includes(d));
+    btn.classList.toggle('active', d === selectedDay);
+  });
+}
+function renderPlaylist(){
+  const el = document.getElementById('playlist');
+  el.innerHTML = readings.map(r => `
+    <div class="track" data-day="${r.day}">
+      <div class="num">${state.checked.includes(r.day) ? '✓' : r.day}</div>
+      <div>
+        <div class="name">${r.theme}</div>
+        <div class="desc">${r.main} • ${r.extra}</div>
+      </div>
+      <div class="ok">${state.checked.includes(r.day) ? '✓' : '›'}</div>
+    </div>`).join('');
+  el.querySelectorAll('.track').forEach(row => row.onclick = () => { show('home'); renderDay(Number(row.dataset.day)); });
+}
+function show(tab){
+ ['home','plan','settings'].forEach(id => document.getElementById(id).classList.toggle('hidden', id !== tab));
+ ['tabHome','tabPlan','tabSettings'].forEach(id => document.getElementById(id).classList.remove('active'));
+ document.getElementById('tab' + tab.charAt(0).toUpperCase() + tab.slice(1)).classList.add('active');
+}
+
+document.getElementById('checkBtn').onclick = () => {
+  const i = state.checked.indexOf(selectedDay);
+  if(i >= 0) state.checked.splice(i,1); else state.checked.push(selectedDay);
+  state.checked.sort((a,b)=>a-b); save(); renderDay(selectedDay);
+};
+document.getElementById('prevBtn').onclick = () => renderDay(selectedDay-1);
+document.getElementById('nextBtn').onclick = () => renderDay(selectedDay+1);
+document.getElementById('tabHome').onclick = () => show('home');
+document.getElementById('tabPlan').onclick = () => show('plan');
+document.getElementById('tabSettings').onclick = () => show('settings');
+document.getElementById('startDate').value = state.startDate;
+document.getElementById('reminderTime').value = state.reminderTime;
+document.getElementById('saveSettings').onclick = () => {
+  state.startDate = document.getElementById('startDate').value || defaultStart;
+  state.reminderTime = document.getElementById('reminderTime').value || '07:30';
+  save(); renderDay(getTodayDay()); alert('Configurações salvas.');
+};
+document.getElementById('notifyBtn').onclick = async () => {
+  if(!('Notification' in window)) return alert('Este navegador não oferece notificações para este app.');
+  const p = await Notification.requestPermission();
+  if(p === 'granted') new Notification('Devocional 40 Dias', { body:'Hora do seu devocional de hoje.' });
+  else alert('Permissão não concedida. Use também o calendário .ics.');
+};
+if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
+renderDay(selectedDay);
+</script>
+</body>
+</html>
