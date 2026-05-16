@@ -1,0 +1,9 @@
+APP DEVOCIONAL 40 DIAS — VERSÃO SPOTIFY
+
+Visual escuro com acentos verdes inspirado em apps de streaming.
+
+Como usar no iPhone:
+1. Hospede a pasta em um servidor HTTPS (Netlify, Vercel, GitHub Pages).
+2. Abra no Safari.
+3. Compartilhar > Adicionar à Tela de Início.
+4. Importe o arquivo .ics no Calendário para lembretes diários.
